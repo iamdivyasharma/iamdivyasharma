@@ -19,4 +19,4 @@ Python · PyTorch · scikit-learn · XGBoost · Hugging Face (PEFT, LoRA/QLoRA) 
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/<your-handle>) · <your-email>
+[LinkedIn](https://www.linkedin.com/in/divya-sharma-684344192/))· <divya24sharma07@gmail.com>
