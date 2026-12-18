@@ -1,16 +1,22 @@
-## Hi there 👋
+# Hi, I'm Divya Sharma
 
-<!--
-**iamdivyasharma/iamdivyasharma** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Data Scientist building LLM agents, RAG systems and fraud models, with the evaluation to prove they work.
+~3 years in industry (travel, healthcare, consumer insights) · M.Tech, IIT Mandi (Machine Learning specialization).
 
-Here are some ideas to get you started:
+**What I care about:** systems that are measured before they ship. Every project here has a results table from a real run, a failure analysis, and checks that run in CI.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Featured projects
+
+| Project | What it shows | Key result |
+| --- | --- | --- |
+| [crypto-aml-agent](https://github.com/iamdivyasharma/crypto-aml-agent) | Illicit Bitcoin transaction detection: XGBoost vs a graph neural network on a temporal split, SHAP reason codes, an LLM investigation agent whose every claim is checked by code, Ethereum on-chain features | Illicit F1 `__` · PR-AUC `__` · agent grounding `__`% |
+| crypto-support-assistant *(in progress)* | Multi-agent support assistant with hybrid RAG, human hand-off, and a QLoRA-distilled routing model compared with a large model on accuracy, cost and latency | Routing accuracy `__` · cost per 1k requests `__` |
+| llm-eval-harness *(in progress)* | Reusable evaluation and security harness: test sets, a judge checked against human labels, CI regression gates, prompt-injection and tool-misuse tests mapped to the OWASP Top 10 for LLMs | `__` attacks tested · pass rate `__`% |
+
+## Tools I use
+
+Python · PyTorch · scikit-learn · XGBoost · Hugging Face (PEFT, LoRA/QLoRA) · LangChain / LangGraph · OpenAI API · FastAPI · SQL · Docker · Jenkins CI/CD · AWS · GitHub Actions
+
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/<your-handle>) · <your-email>
