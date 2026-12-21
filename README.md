@@ -1,7 +1,9 @@
 # Hi, I'm Divya Sharma
 
-Data Scientist building LLM agents, fine-tuned models and fraud models, and measuring them before they ship.
-~3 years in industry (travel, healthcare, consumer insights) · M.Tech, IIT Mandi (Machine Learning specialization).
+**Data Scientist | LLMs & Generative AI | RAG & Agentic Systems**
+
+~3 years building LLM agents, enterprise RAG and ML models in industry · M.Tech, IIT Mandi (Machine Learning).
+Recent work: fine-tuning LLMs (LoRA/QLoRA), right-sizing models and GPUs, serving with vLLM, and code-based evaluation of LLM agents, all measured on real GPUs.
 
 **How I work:** every project here has a results table from a real run, the hardware it ran on, a failure analysis, and tests in CI. No number is estimated where it could be measured.
 
