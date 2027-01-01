@@ -3,7 +3,7 @@
 **Data Scientist | LLMs & Generative AI | RAG & Agentic Systems**
 
 ~3 years building LLM agents, enterprise RAG and ML models in industry · M.Tech, IIT Mandi (Machine Learning).
-Recent work: LLM post-training (SFT, DPO) with code-verified rewards, LLM-driven retrieval, a custom Triton kernel, fine-tuning (LoRA/QLoRA), and evaluation with paired significance tests, all measured on real GPUs.
+Recent work: LLM post-training (SFT, GRPO, DPO) with code-verified rewards, full fine-tuning vs LoRA vs QLoRA, RL environments and graders that resist reward hacking, LLM-driven retrieval, a custom Triton kernel, and evaluation with paired significance tests and out-of-distribution checks, all measured on real GPUs.
 
 **How I work:** every project here has a results table from a real run, the hardware it ran on, a failure analysis, and tests in CI. No number is estimated where it could be measured.
 
@@ -21,14 +21,19 @@ Recent work: LLM post-training (SFT, DPO) with code-verified rewards, LLM-driven
 
 | Project | What it shows | Key results (measured) |
 | --- | --- | --- |
-| [llm-lifecycle-lab](https://github.com/iamdivyasharma/llm-lifecycle-lab) | The LLM lifecycle from raw data: curation and decontamination, a BPE tokenizer, a GPT trained from scratch with a scaling study, and a fused RMSNorm kernel in Triton. Next: post-training (SFT, DPO, reward model, GRPO), multi-GPU training and TensorRT-LLM serving on financial-report reasoning | **Triton RMSNorm (T4): 9.4× faster than PyTorch eager, 1.14× faster than torch.compile, on par with Liger-Kernel**, 67–76% of peak memory bandwidth · +12.8% training throughput in the GPT |
-| [intent-qlora](https://github.com/iamdivyasharma/intent-qlora) | LoRA vs QLoRA vs prompting vs a classical baseline on 77 banking-support intents (Banking77), on a single Kaggle T4 | LoRA Qwen2.5-1.5B **92.6%** vs TF-IDF 91.3% · 0.5B reaches 92.0% at **2.4× lower latency** · with 10 examples per intent: 80.9% vs 74.5% |
-| [llm-sizing](https://github.com/iamdivyasharma/llm-sizing) | Calculator for GPU memory, training time and serving limits (weights, KV cache, activations, LoRA/QLoRA, quantization), tested against my own runs | Predicts **90–94%** of measured peak memory in 4 runs · shows when QLoRA actually saves memory (7B: 11.6 vs 19.0 GB) |
+| [llm-lifecycle-lab](https://github.com/iamdivyasharma/llm-lifecycle-lab) | **FinReason:** a verifiable RL environment for financial-report reasoning (FinQA), a red-teamed grader, 7 baselines from 0.6B to 8B, SFT, own GRPO implementation, full fine-tuning vs LoRA vs QLoRA, a 4B student, and an out-of-distribution test on TAT-QA. Plus a fused RMSNorm kernel in Triton | **Fine-tuned Qwen3-1.7B: 26% → 56%, tying a prompted Qwen3-8B; fine-tuned 4B: 74%, +17 over the 8B** (p < 1e-34) · LoRA = full fine-tuning at 1/3.5 the memory; QLoRA −3.6 points · GRPO: +12 points per sample, pass@8 flat · **Triton RMSNorm: 9.4× PyTorch eager, 1.14× torch.compile** |
+
+![FinQA test accuracy: fine-tuned small models vs prompted larger ones](https://raw.githubusercontent.com/iamdivyasharma/llm-lifecycle-lab/main/results/finreason/figures/finqa_models.png)
+
+Earlier experiments: [intent-qlora](https://github.com/iamdivyasharma/intent-qlora) (LoRA/QLoRA on Banking77) and [llm-sizing](https://github.com/iamdivyasharma/llm-sizing) (GPU memory calculator, within 90–94% of measured peak).
 
 ## What the measurements taught me
 
 - **Right-size the model to the task.** For the investigation agent, 7B was the floor: 3B was 3.5× faster but failed 85% of reports; a 12B model gave no quality gain on a 6 GB GPU and ran about 9× slower.
-- **QLoRA is not automatically cheaper.** At 1.5B parameters, 16-bit LoRA used *less* memory than QLoRA (12.1 vs 13.7 GB) because activations, not weights, dominate; the 4-bit saving only wins from about 7B up.
+- **QLoRA is not automatically cheaper.** At 1.7B parameters it saved 0.3 GB over 16-bit LoRA and cost 3.6 points of accuracy: activations, not weights, dominate memory at this size. LoRA matched full fine-tuning at 1/3.5 of the memory and a 70 MB file instead of 3.4 GB.
+- **A small model trained on the task can beat a large prompted one.** A fine-tuned 4B beat a prompted 8B by 17 points on financial reasoning; a fine-tuned 1.7B tied it.
+- **RL sharpens before it expands.** GRPO made each sampled answer 12 points more reliable but solved no new questions (pass@8 flat), so raising the ceiling needed a bigger student, not more RL.
+- **Test out of distribution.** On a second dataset the fine-tuned models looked broken (52.8% → 30.5%); the cause was thousands separators they had never seen, not their reasoning. Without that check the failure would have shipped.
 - **Check the first answer.** In the congestion-charge study, the first estimate (-4.1%) failed its placebo tests; in the A/B test, a variance-reduction step moved the estimate, which exposed a feature imbalance a standard rule of thumb had passed.
 - **Ask why a result works.** The LLM search loop beat dense retrieval, but an ablation showed most of the gain came from one decision, which product categories a case involves, pointing to a design that needs one LLM call instead of sixteen.
 - **Credit the stage that did the work.** Training the 3B investigation agent, SFT on checker-verified reports took it from 22/50 to 49/50; DPO added one more, which is not a measurable effect on 50 reports.
@@ -36,7 +41,7 @@ Recent work: LLM post-training (SFT, DPO) with code-verified rewards, LLM-driven
 
 ## Tools I use
 
-Python · SQL (DuckDB) · PyTorch · Hugging Face (Transformers, PEFT, LoRA/QLoRA, bitsandbytes) · Triton · torch.compile · vLLM · MLflow · Ollama · LangChain / LangGraph · OpenAI API · scikit-learn · XGBoost · statsmodels (A/B testing, forecasting, causal inference) · FastAPI · Docker · Jenkins CI/CD · GitHub Actions · AWS · Kaggle / RunPod GPUs
+Python · SQL (DuckDB) · PyTorch · Hugging Face (Transformers, PEFT, LoRA/QLoRA, bitsandbytes) · Triton · torch.compile · vLLM · GRPO / SFT / DPO · MLflow · Ollama · LangChain / LangGraph · OpenAI API · scikit-learn · XGBoost · statsmodels (A/B testing, forecasting, causal inference) · FastAPI · Docker · Jenkins CI/CD · GitHub Actions · AWS · Kaggle / RunPod GPUs
 
 ## Contact
 
