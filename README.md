@@ -13,7 +13,7 @@ Recent work: LLM post-training (SFT, GRPO, DPO) with code-verified rewards, full
 
 | Project | What it shows | Key results (measured) |
 | --- | --- | --- |
-| [support-agent-lab](https://github.com/iamdivyasharma/support-agent-lab) | Retrieval for a banking support agent on τ³-bench (698 policy documents, 97 cases): five retrievers scored on the benchmark's own document labels, then an LLM-driven search loop, an ablation of where its gain comes from, and a capacity and cost design | Dense retrieval 2.3× BM25 recall; hybrid, reranking and query rewriting all hurt · **LLM search loop + dense backfill: recall 0.56 → 0.66 (+0.10, 95% CI +0.07 to +0.13)** · ablation: the LLM's choice of product categories carries ~85% of the gain |
+| [support-agent-lab](https://github.com/iamdivyasharma/support-agent-lab) | Retrieval for a banking support agent on τ³-bench (698 policy documents, 97 cases): five retrievers scored on the benchmark's own document labels, then an LLM-driven search loop, an ablation of where its gain comes from, and a **multi-agent system: an MCP knowledge-base server, four specialist A2A agents and an orchestrator** | Dense retrieval 2.3× BM25 recall; hybrid, reranking and query rewriting all hurt · **LLM search loop + dense backfill: recall 0.56 → 0.66 (+0.10, 95% CI +0.07 to +0.13)** · ablation: the LLM's choice of product categories carries ~85% of the gain · **multi-agent with an LLM router: 0.686 vs 0.657 for one agent; with perfect routing 0.762**, so routing is the lever |
 | [crypto-aml-agent](https://github.com/iamdivyasharma/crypto-aml-agent) | Illicit Bitcoin transaction detection (XGBoost vs a graph neural network, temporal split, SHAP reason codes, drift diagnosis), plus an LLM investigation agent whose every claim is checked by code, trained with that checker as the reward | Illicit F1 0.79 · 94% precision at a 5% review budget · **SFT + DPO: Qwen2.5-3B passes 22/50 → 50/50 held-out reports** (McNemar p < 0.0001), matching the 7B teacher at 1.4× its speed |
 | [experimentation-lab](https://github.com/iamdivyasharma/experimentation-lab) | Decision science on real public data: A/B test readout and uplift targeting (Criteo, 14M users), 7-day demand forecasting with an honest backtest, and a causal study of the 2025 Manhattan congestion charge (NYC taxi trips), all in SQL (DuckDB) + Python, plus a casebook of analytical mistakes | Visits +27% (CI +26% to +28%) · top 30% by uplift = 81% of incremental visits · forecast MAPE 6.8%, 26% better than naive · congestion charge: plain DiD failed its placebos; corrected design finds no clear effect (-1.8%, CI -3.7% to +0.2%) |
 
@@ -41,7 +41,7 @@ Earlier experiments: [intent-qlora](https://github.com/iamdivyasharma/intent-qlo
 
 ## Tools I use
 
-Python · SQL (DuckDB) · PyTorch · Hugging Face (Transformers, PEFT, LoRA/QLoRA, bitsandbytes) · Triton · torch.compile · vLLM · GRPO / SFT / DPO · MLflow · Ollama · LangChain / LangGraph · OpenAI API · scikit-learn · XGBoost · statsmodels (A/B testing, forecasting, causal inference) · FastAPI · Docker · Jenkins CI/CD · GitHub Actions · AWS · Kaggle / RunPod GPUs
+Python · SQL (DuckDB) · PyTorch · Hugging Face (Transformers, PEFT, LoRA/QLoRA, bitsandbytes) · Triton · torch.compile · vLLM · GRPO / SFT / DPO · MCP · A2A · MLflow · Ollama · LangChain / LangGraph · OpenAI API · scikit-learn · XGBoost · statsmodels (A/B testing, forecasting, causal inference) · FastAPI · Docker · Jenkins CI/CD · GitHub Actions · AWS · Kaggle / RunPod GPUs
 
 ## Contact
 
