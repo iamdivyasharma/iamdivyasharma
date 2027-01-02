@@ -1,6 +1,6 @@
 # Hi, I'm Divya Sharma
 
-**LLM post-training, evaluation & AI security · M.Tech, IIT Mandi (Machine Learning)**
+**LLM post-training · Evaluation · AI security · Blockchain fraud detection · M.Tech, IIT Mandi (Machine Learning)**
 
 I build AI systems that are measured before they ship. About 3 years building LLM agents, enterprise RAG and ML models in industry.
 
@@ -13,6 +13,7 @@ I build AI systems that are measured before they ship. About 3 years building LL
 | 🧮 | Fine-tuned **4B model beats a prompted 8B by 17 points** on financial reasoning | [llm-lifecycle-lab](https://github.com/iamdivyasharma/llm-lifecycle-lab) |
 | 🤝 | **Multi-agent system over MCP + A2A**: 0.686 recall vs 0.657 for one agent; 0.762 with perfect routing | [support-agent-lab](https://github.com/iamdivyasharma/support-agent-lab) |
 | 🔎 | LLM search loop lifts retrieval recall **0.56 → 0.66** (95% CI +0.07 to +0.13) | [support-agent-lab](https://github.com/iamdivyasharma/support-agent-lab) |
+| ⛓️ | Illicit Bitcoin transaction detection: **94% precision** at a 5% analyst review budget; rolling retraining recovered F1 **0.02 → 0.32** after a fraud-pattern shift | [crypto-aml-agent](https://github.com/iamdivyasharma/crypto-aml-agent) |
 | 🛡️ | Investigation agent trained with a code checker as reward: **22/50 → 50/50** reports pass | [crypto-aml-agent](https://github.com/iamdivyasharma/crypto-aml-agent) |
 | ⚡ | Custom Triton kernel **9.4× faster** than PyTorch eager | [llm-lifecycle-lab](https://github.com/iamdivyasharma/llm-lifecycle-lab) |
 
@@ -48,17 +49,20 @@ Retrieval for a banking support agent on τ³-bench (698 policy documents, 97 ca
 <img src="https://raw.githubusercontent.com/iamdivyasharma/support-agent-lab/main/results/rag/figures/search_loop_gain.png" width="49%" alt="Where the search loop's recall gain comes from">
 </p>
 
-## 3. Crypto fraud detection + a verified investigation agent · [crypto-aml-agent](https://github.com/iamdivyasharma/crypto-aml-agent)
+## 3. Blockchain fraud detection (crypto AML) + a verified investigation agent · [crypto-aml-agent](https://github.com/iamdivyasharma/crypto-aml-agent)
 
-Illicit Bitcoin transaction detection (XGBoost vs a graph neural network, time-based split, SHAP reason codes, drift diagnosis), plus an LLM agent that writes investigation reports. Code checks every claim in a report against the tool outputs, and that checker is also the training reward.
+Anti-money-laundering on the Bitcoin transaction graph (Elliptic dataset): graph features (degree, PageRank, neighbour averages), XGBoost vs a graph neural network, a time-based split so the model is always tested on the future, SHAP reason codes, and drift diagnosis. Plus an **Ethereum on-chain module** that pulls ERC-20 transfers and approvals through JSON-RPC and turns them into wallet-behaviour features: fan-in/fan-out, pass-through funds, and the unlimited approvals that wallet drainers exploit. An LLM agent writes investigation reports with read-only tools; code checks every claim against the tool outputs, and that checker is also the training reward. Served with FastAPI in Docker.
 
 - **Illicit F1 0.79; 94% precision** when analysts review the top 5%.
+- **Fraud patterns shifted mid-test, and the drift alarm and an anomaly detector both missed it.** Rolling retraining raised F1 after the shift from 0.02 to 0.32.
 - **SFT + DPO took Qwen2.5-3B from 22/50 to 50/50** held-out reports (McNemar p < 0.0001), matching the 7B teacher at 1.4× its speed.
 
 <p>
 <img src="https://raw.githubusercontent.com/iamdivyasharma/crypto-aml-agent/main/results/figures/models.png" width="49%" alt="Model comparison on the temporal test set">
 <img src="https://raw.githubusercontent.com/iamdivyasharma/crypto-aml-agent/main/results/figures/learning_loop.png" width="49%" alt="SFT + DPO with the code checker as reward">
 </p>
+
+![Illicit F1 by time step: trained once vs rolling retraining](https://raw.githubusercontent.com/iamdivyasharma/crypto-aml-agent/main/results/figures/drift.png)
 
 ## 4. GPU performance: a fused Triton kernel · [llm-lifecycle-lab](https://github.com/iamdivyasharma/llm-lifecycle-lab)
 
@@ -96,14 +100,16 @@ Earlier experiments: [intent-qlora](https://github.com/iamdivyasharma/intent-qlo
 - **Test out of distribution.** On a second dataset the fine-tuned models looked broken (52.8% → 30.5%); the cause was thousands separators (73,260), not their reasoning.
 - **Ask why a result works.** An ablation showed most of the search loop's gain came from one decision, pointing to a design with one LLM call instead of sixteen.
 - **Credit the stage that did the work.** SFT took the 3B agent from 22/50 to 49/50; DPO added one more, which is not a measurable effect on 50 reports.
+- **Monitor performance, not just inputs.** When crypto fraud patterns changed, input-drift alarms stayed quiet; only labelled performance showed the break.
 - **Check the first answer.** The first congestion-charge estimate (−4.1%) failed its placebo tests.
 
 ## Tools I use
 
-**LLM training:** PyTorch · Hugging Face (Transformers, PEFT) · LoRA / QLoRA · SFT · GRPO · DPO · vLLM · Triton · torch.compile
-**Agents & retrieval:** MCP · A2A · LangChain / LangGraph · dense & hybrid retrieval · OpenAI API · Ollama
-**ML & analytics:** scikit-learn · XGBoost · SHAP · statsmodels · SQL (DuckDB)
-**Production:** FastAPI · Docker · GitHub Actions · Jenkins · AWS (ECR) · MLflow · Colab / Kaggle / RunPod GPUs
+- **LLM training:** PyTorch · Hugging Face (Transformers, PEFT) · LoRA / QLoRA · SFT · GRPO · DPO · vLLM · Triton · torch.compile
+- **Agents & retrieval:** MCP · A2A · LangChain / LangGraph · dense & hybrid retrieval · OpenAI API · Ollama
+- **Blockchain & fraud:** Bitcoin transaction graphs · Ethereum JSON-RPC (eth_getLogs, ERC-20 events) · graph features & graph neural networks · drift monitoring
+- **ML & analytics:** scikit-learn · XGBoost · SHAP · Isolation Forest · statsmodels · SQL (DuckDB)
+- **Production:** FastAPI · Docker · GitHub Actions · Jenkins · AWS (ECR) · MLflow · Colab / Kaggle / RunPod GPUs
 
 ## Contact
 
