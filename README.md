@@ -112,7 +112,7 @@ Earlier experiments: [intent-qlora](https://github.com/iamdivyasharma/intent-qlo
 - **Agents & retrieval:** MCP · A2A · LangChain / LangGraph · dense & hybrid retrieval · OpenAI API · Ollama
 - **Blockchain & fraud:** Bitcoin transaction graphs · Ethereum JSON-RPC (eth_getLogs, ERC-20 events) · graph features & graph neural networks · drift monitoring
 - **ML & analytics:** scikit-learn · XGBoost · SHAP · Isolation Forest · statsmodels · SQL (DuckDB)
-- **GPUs:** **NVIDIA A100** · L4 · T4 (Colab, Kaggle) · RTX 3050 for local models
+- **GPUs:** **NVIDIA A100** · L4 · T4 · RTX 3050 for local models
 - **Production:** FastAPI · Docker · GitHub Actions · Jenkins · AWS (ECR) · MLflow
 
 ## Contact
