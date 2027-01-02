@@ -1,8 +1,8 @@
 # Hi, I'm Divya Sharma
 
-**Co-founder, [Scaaify](https://www.scaaify.com/founders/divya-sharma) · LLM post-training, evaluation & AI security · M.Tech, IIT Mandi (Machine Learning)**
+**LLM post-training, evaluation & AI security · M.Tech, IIT Mandi (Machine Learning)**
 
-I build AI systems that are measured before they ship. About 3 years building LLM agents, enterprise RAG and ML models in industry; now I lead AI engineering at Scaaify, an AI engineering firm.
+I build AI systems that are measured before they ship. About 3 years building LLM agents, enterprise RAG and ML models in industry.
 
 **How I work:** every project below has a results table from a real GPU run, a baseline it has to beat, significance tests, a failure analysis, and tests in CI. No number is estimated where it could be measured.
 
@@ -107,4 +107,4 @@ Earlier experiments: [intent-qlora](https://github.com/iamdivyasharma/intent-qlo
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/divya-sharma-684344192/) · <divya24sharma07@gmail.com> · [Scaaify](https://www.scaaify.com/founders/divya-sharma)
+[LinkedIn](https://www.linkedin.com/in/divya-sharma-684344192/) · <divya24sharma07@gmail.com>
