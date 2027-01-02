@@ -96,7 +96,27 @@ A/B testing and uplift targeting (Criteo, 14M users), demand forecasting with an
 
 ![Congestion-charge estimates](https://raw.githubusercontent.com/iamdivyasharma/experimentation-lab/main/reports/figures/causal.png)
 
-Earlier experiments: [intent-qlora](https://github.com/iamdivyasharma/intent-qlora) (LoRA/QLoRA on Banking77) and [llm-sizing](https://github.com/iamdivyasharma/llm-sizing) (GPU memory calculator, within 90–94% of measured peak).
+<details>
+<summary><b>More projects</b> (earlier work: fine-tuning, RAG apps, NLP, ML, deployed web apps)</summary>
+
+| Project | What it is | Result / stack |
+| --- | --- | --- |
+| [intent-qlora](https://github.com/iamdivyasharma/intent-qlora) | LoRA / QLoRA fine-tuning of Qwen2.5 vs a TF-IDF baseline on Banking77 | 92.6% accuracy; 80.9% vs 74.5% with 10 examples per intent |
+| [llm-sizing](https://github.com/iamdivyasharma/llm-sizing) | GPU memory, training-time and serving-speed calculator for LLMs | within 90–94% of measured peak memory |
+| [RAG_GenAI_chatbot](https://github.com/iamdivyasharma/RAG_GenAI_chatbot) | RAG chatbot over US events, hotels and restaurants | LangChain, FAISS, Hugging Face, Streamlit |
+| [Insightor](https://github.com/iamdivyasharma/Insightor) | Chat with PDF, Excel and CSV files, plus LLM analytics and summaries | LangChain, FAISS, Hugging Face, Streamlit |
+| [BERT / FinBERT sentiment](https://github.com/iamdivyasharma/Leveraging_BERT_FinBERT_Building-Robust-Sentiment-Classifier-and-comparing-with-Traditional-Algos) | Financial sentiment: BERT, FinBERT vs TF-IDF + SVM | F1 0.74 fully fine-tuned vs 0.66 frozen |
+| [Adult census income](https://github.com/iamdivyasharma/Predicting-Income-Level-Tackling-Imbalanced-Data-for-Adult-Census-Analysis) | Imbalanced classification: SVM vs XGBoost | 0.82 accuracy, with an overfitting check |
+| [Bank churn hackathon](https://github.com/iamdivyasharma/Hackathon-AnalyticsVidhya_March_22) | Churn prediction with SMOTE + XGBoost | 0.73 accuracy |
+| [Digit recognition app](https://github.com/iamdivyasharma/Flask-based-Dockerized-Digit-Recognition-Web-App) | Draw a digit, a Keras CNN predicts it | Flask, TensorFlow, Docker |
+| [Car price app](https://github.com/iamdivyasharma/Flask-Car-Price-Prediction-App) | Used-car price prediction web app | Flask, random forest, Azure, GitHub Actions |
+| [AutoThumbnail](https://github.com/iamdivyasharma/AutoThumbnail) | Thumbnail editor with automatic background removal | Streamlit, rembg |
+| [PDF table extraction](https://github.com/iamdivyasharma/Multi-Table-Extraction-from-PDF-using-Camelot-in-Streamlit) | Extract every table in a PDF to Excel | Camelot, Streamlit |
+| [Stock forecasting](https://github.com/iamdivyasharma/Streamlit_Application_for_Stock_Forecasting_using_prophet) | Stock price forecasts | Prophet, yfinance, Plotly, Streamlit |
+| [Card OCR](https://github.com/iamdivyasharma/Text-Extraction-using-OCR-and-Pytesseract-Automating-Credit-Card-Information-Extraction-from-Images) | Extract card fields from images | OpenCV, Tesseract OCR |
+| [TensorFlow.js](https://github.com/iamdivyasharma/Deep-Learning-with-TensorFlow.js) | Fashion-MNIST classification and transfer learning in Node.js | TensorFlow.js |
+
+</details>
 
 ---
 
