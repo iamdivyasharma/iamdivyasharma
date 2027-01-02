@@ -2,9 +2,11 @@
 
 **LLM post-training · Evaluation · AI security · Blockchain fraud detection · M.Tech, IIT Mandi (Machine Learning)**
 
+### 🚀 LLMs fine-tuned and multi-agent systems served on NVIDIA A100 GPUs
+
 I build AI systems that are measured before they ship. About 3 years building LLM agents, enterprise RAG and ML models in industry.
 
-**How I work:** every project below has a results table from a real GPU run, a baseline it has to beat, significance tests, a failure analysis, and tests in CI. No number is estimated where it could be measured.
+**How I work:** every project below has a results table from a real GPU run (**NVIDIA A100**, L4 and T4), a baseline it has to beat, significance tests, a failure analysis, and tests in CI. No number is estimated where it could be measured.
 
 ### At a glance
 
@@ -23,6 +25,7 @@ I build AI systems that are measured before they ship. About 3 years building LL
 
 A verifiable RL environment for financial-report questions (FinQA). The grader runs the model's program, checks every number against the report, and was red-teamed against reward hacking. On top of it: 7 baselines from 0.6B to 8B, supervised fine-tuning, my own GRPO implementation, full fine-tuning vs LoRA vs QLoRA, and an out-of-distribution test on a second dataset (TAT-QA).
 
+- **Trained on an NVIDIA A100:** fine-tuning the 1.7B model took **17 minutes on an A100** (72 on an L4).
 - **Fine-tuned Qwen3-1.7B: 26% → 56%**, tying a prompted Qwen3-8B; **fine-tuned 4B: 74%**, 17 points above it (p < 1e-34).
 - **LoRA was as accurate as full fine-tuning** at 1/3.5 of the memory and a 70 MB file; QLoRA lost 3.6 points.
 - **GRPO made each answer 12 points more reliable** but solved no question the model couldn't already solve in 8 tries.
@@ -38,7 +41,7 @@ A verifiable RL environment for financial-report questions (FinQA). The grader r
 
 ## 2. Multi-agent support system on MCP + A2A · [support-agent-lab](https://github.com/iamdivyasharma/support-agent-lab)
 
-Retrieval for a banking support agent on τ³-bench (698 policy documents, 97 cases). Five retrievers scored on the benchmark's own labels, an LLM-driven search loop with an ablation of where its gain comes from, then a **multi-agent system: an MCP knowledge-base server, four specialist A2A agents and an orchestrator**, served with vLLM on an A100.
+Retrieval for a banking support agent on τ³-bench (698 policy documents, 97 cases). Five retrievers scored on the benchmark's own labels, an LLM-driven search loop with an ablation of where its gain comes from, then a **multi-agent system: an MCP knowledge-base server, four specialist A2A agents and an orchestrator**, **served with vLLM on an NVIDIA A100 (40 GB)**.
 
 - **Dense retrieval: 2.3× BM25 recall**; hybrid search, reranking and query rewriting all made it worse.
 - **LLM search loop: 0.56 → 0.66 recall.** The ablation showed ~85% of the gain comes from one decision: which product categories a case involves.
@@ -109,7 +112,8 @@ Earlier experiments: [intent-qlora](https://github.com/iamdivyasharma/intent-qlo
 - **Agents & retrieval:** MCP · A2A · LangChain / LangGraph · dense & hybrid retrieval · OpenAI API · Ollama
 - **Blockchain & fraud:** Bitcoin transaction graphs · Ethereum JSON-RPC (eth_getLogs, ERC-20 events) · graph features & graph neural networks · drift monitoring
 - **ML & analytics:** scikit-learn · XGBoost · SHAP · Isolation Forest · statsmodels · SQL (DuckDB)
-- **Production:** FastAPI · Docker · GitHub Actions · Jenkins · AWS (ECR) · MLflow · Colab / Kaggle / RunPod GPUs
+- **GPUs:** **NVIDIA A100** · L4 · T4 (Colab, Kaggle) · RTX 3050 for local models
+- **Production:** FastAPI · Docker · GitHub Actions · Jenkins · AWS (ECR) · MLflow
 
 ## Contact
 
