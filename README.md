@@ -25,16 +25,7 @@ I build AI systems that are measured before they ship. About 3 years building LL
 
 A verifiable RL environment for financial-report questions (FinQA). The grader runs the model's program, checks every number against the report, and was red-teamed against reward hacking. On top of it: 7 baselines from 0.6B to 8B, supervised fine-tuning, my own GRPO implementation, full fine-tuning vs LoRA vs QLoRA, and an out-of-distribution test on a second dataset (TAT-QA).
 
-```mermaid
-flowchart LR
-    D["FinQA: 8,281 questions<br/>over earnings reports"] --> E["RL environment:<br/>model writes a program"]
-    E --> V["Grader: runs the program,<br/>checks every number is in the report"]
-    V --> B["7 baselines<br/>0.6B to 8B"]
-    V --> S["LoRA SFT<br/>1.7B and 4B"]
-    S --> G["GRPO<br/>reward = grader"]
-    S --> M["Full vs LoRA<br/>vs QLoRA"]
-    B & S & G & M --> T["FinQA test + TAT-QA<br/>out of distribution<br/>bootstrap CI + McNemar"]
-```
+![FinReason pipeline](https://raw.githubusercontent.com/iamdivyasharma/llm-lifecycle-lab/main/results/finreason/figures/finreason_pipeline.png)
 
 - **Trained on an NVIDIA A100:** fine-tuning the 1.7B model took **17 minutes on an A100** (72 on an L4).
 - **Fine-tuned Qwen3-1.7B: 26% → 56%**, tying a prompted Qwen3-8B; **fine-tuned 4B: 74%**, 17 points above it (p < 1e-34).
@@ -54,16 +45,7 @@ flowchart LR
 
 Retrieval for a banking support agent on τ³-bench (698 policy documents, 97 cases). Five retrievers scored on the benchmark's own labels, an LLM-driven search loop with an ablation of where its gain comes from, then a **multi-agent system: an MCP knowledge-base server, four specialist A2A agents and an orchestrator**, **served with vLLM on an NVIDIA A100 (40 GB)**.
 
-```mermaid
-flowchart LR
-    C["Customer case"] --> O["Orchestrator<br/>LLM router"]
-    O -- "A2A, in parallel" --> A1["Cards agent"]
-    O --> A2["Personal accounts agent"]
-    O --> A3["Business accounts agent"]
-    O --> A4["Bank policies agent"]
-    A1 & A2 & A3 & A4 -- "MCP tools" --> M[("MCP server<br/>698 policy documents")]
-    O -- "merge + backfill" --> R["Reading list<br/>within 16k tokens"]
-```
+![Agentic AI: orchestrator, 4 specialist agents, MCP server](https://raw.githubusercontent.com/iamdivyasharma/support-agent-lab/main/results/rag/figures/multiagent_architecture.png)
 
 - **Dense retrieval: 2.3× BM25 recall**; hybrid search, reranking and query rewriting all made it worse.
 - **LLM search loop: 0.56 → 0.66 recall.** The ablation showed ~85% of the gain comes from one decision: which product categories a case involves.
@@ -80,17 +62,7 @@ flowchart LR
 
 Anti-money-laundering on the Bitcoin transaction graph (Elliptic dataset): graph features (degree, PageRank, neighbour averages), XGBoost vs a graph neural network, a time-based split so the model is always tested on the future, SHAP reason codes, and drift diagnosis. Plus an **Ethereum on-chain module** that pulls ERC-20 transfers and approvals through JSON-RPC and turns them into wallet-behaviour features: fan-in/fan-out, pass-through funds, and the unlimited approvals that wallet drainers exploit. An LLM agent writes investigation reports with read-only tools; code checks every claim against the tool outputs, and that checker is also the training reward. Served with FastAPI in Docker.
 
-```mermaid
-flowchart LR
-    BTC["Bitcoin transaction graph<br/>(Elliptic, 49 time steps)"] --> F["Graph features:<br/>degree, PageRank,<br/>neighbour averages"]
-    ETH["Ethereum module:<br/>ERC-20 transfers and approvals<br/>via JSON-RPC"] --> W["Wallet-behaviour features<br/>(unlabelled, not yet in the model)"]
-    F --> X["XGBoost risk score<br/>+ SHAP reasons"]
-    X --> Q["Top 5% to review"]
-    X --> DR["Drift check +<br/>rolling retraining"]
-    Q --> A["Investigation agent<br/>read-only tools"]
-    A --> C["Code checker: every number<br/>must match a tool output"]
-    C --> API["Report via FastAPI<br/>in Docker"]
-```
+![Blockchain fraud detection pipeline](https://raw.githubusercontent.com/iamdivyasharma/crypto-aml-agent/main/results/figures/detection_pipeline.png)
 
 - **Illicit F1 0.79; 94% precision** when analysts review the top 5%.
 - **Fraud patterns shifted mid-test, and the drift alarm and an anomaly detector both missed it.** Rolling retraining raised F1 after the shift from 0.02 to 0.32.
