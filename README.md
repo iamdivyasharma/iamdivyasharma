@@ -89,6 +89,13 @@ A/B testing and uplift targeting (Criteo, 14M users), demand forecasting with an
 - **Forecast MAPE 6.8%**, 26% better than a naive forecast.
 - **Congestion charge:** the simple design failed its placebo tests; the corrected one finds no clear effect (−1.8%, CI −3.7% to +0.2%).
 
+<p>
+<img src="https://raw.githubusercontent.com/iamdivyasharma/experimentation-lab/main/reports/figures/abtest.png" width="49%" alt="A/B test lift and uplift by decile">
+<img src="https://raw.githubusercontent.com/iamdivyasharma/experimentation-lab/main/reports/figures/forecast.png" width="49%" alt="Forecast error by model and forecast vs actual">
+</p>
+
+![Congestion-charge estimates](https://raw.githubusercontent.com/iamdivyasharma/experimentation-lab/main/reports/figures/causal.png)
+
 Earlier experiments: [intent-qlora](https://github.com/iamdivyasharma/intent-qlora) (LoRA/QLoRA on Banking77) and [llm-sizing](https://github.com/iamdivyasharma/llm-sizing) (GPU memory calculator, within 90–94% of measured peak).
 
 ---
