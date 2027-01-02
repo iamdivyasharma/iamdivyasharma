@@ -6,7 +6,7 @@
 
 I build AI systems that are measured before they ship. About 3 years building LLM agents, enterprise RAG and ML models in industry.
 
-**How I work:** every project below has a results table from a real GPU run (**NVIDIA A100**, L4 and T4), a baseline it has to beat, significance tests, a failure analysis, and tests in CI. No number is estimated where it could be measured.
+**How I work: every project below has a results table from a real GPU run (NVIDIA A100, L4 and T4), a baseline it has to beat, significance tests, a failure analysis, and tests in CI. No number is estimated where it could be measured.**
 
 ### At a glance
 
