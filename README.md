@@ -1,8 +1,8 @@
 # Hi, I'm Divya Sharma
 
-**LLM post-training · Evaluation · AI security · Blockchain fraud detection · M.Tech, IIT Mandi (Machine Learning)**
+**Agentic AI · Multi-agent orchestration · LLM post-training · Evaluation · AI security · Blockchain fraud detection · M.Tech, IIT Mandi (Machine Learning)**
 
-### 🚀 LLMs fine-tuned and multi-agent systems served on NVIDIA A100 GPUs
+### 🚀 LLMs fine-tuned and agentic AI systems (multi-agent orchestrator, MCP + A2A) served on NVIDIA A100 GPUs
 
 I build AI systems that are measured before they ship. About 3 years building LLM agents, enterprise RAG and ML models in industry.
 
@@ -13,7 +13,7 @@ I build AI systems that are measured before they ship. About 3 years building LL
 | | Result | Project |
 | --- | --- | --- |
 | 🧮 | Fine-tuned **4B model beats a prompted 8B by 17 points** on financial reasoning | [llm-lifecycle-lab](https://github.com/iamdivyasharma/llm-lifecycle-lab) |
-| 🤝 | **Multi-agent system over MCP + A2A**: 0.686 recall vs 0.657 for one agent; 0.762 with perfect routing | [support-agent-lab](https://github.com/iamdivyasharma/support-agent-lab) |
+| 🤝 | **Agentic AI: an orchestrator routing 4 specialist agents over MCP + A2A**: 0.686 recall vs 0.657 for one agent; 0.762 with perfect routing | [support-agent-lab](https://github.com/iamdivyasharma/support-agent-lab) |
 | 🔎 | LLM search loop lifts retrieval recall **0.56 → 0.66** (95% CI +0.07 to +0.13) | [support-agent-lab](https://github.com/iamdivyasharma/support-agent-lab) |
 | ⛓️ | Illicit Bitcoin transaction detection: **94% precision** at a 5% analyst review budget; rolling retraining recovered F1 **0.02 → 0.32** after a fraud-pattern shift | [crypto-aml-agent](https://github.com/iamdivyasharma/crypto-aml-agent) |
 | 🛡️ | Investigation agent trained with a code checker as reward: **22/50 → 50/50** reports pass | [crypto-aml-agent](https://github.com/iamdivyasharma/crypto-aml-agent) |
@@ -39,20 +39,20 @@ A verifiable RL environment for financial-report questions (FinQA). The grader r
 
 ![Full fine-tuning vs LoRA vs QLoRA: accuracy, memory and file size](https://raw.githubusercontent.com/iamdivyasharma/llm-lifecycle-lab/main/results/finreason/figures/finetuning_methods.png)
 
-## 2. Multi-agent support system on MCP + A2A · [support-agent-lab](https://github.com/iamdivyasharma/support-agent-lab)
+## 2. Agentic AI: multi-agent orchestrator on MCP + A2A · [support-agent-lab](https://github.com/iamdivyasharma/support-agent-lab)
 
 Retrieval for a banking support agent on τ³-bench (698 policy documents, 97 cases). Five retrievers scored on the benchmark's own labels, an LLM-driven search loop with an ablation of where its gain comes from, then a **multi-agent system: an MCP knowledge-base server, four specialist A2A agents and an orchestrator**, **served with vLLM on an NVIDIA A100 (40 GB)**.
 
 - **Dense retrieval: 2.3× BM25 recall**; hybrid search, reranking and query rewriting all made it worse.
 - **LLM search loop: 0.56 → 0.66 recall.** The ablation showed ~85% of the gain comes from one decision: which product categories a case involves.
-- **Multi-agent: 0.686 vs 0.657 for one agent; 0.762 with perfect routing**, so routing is the lever. MCP and A2A results matched direct calls on every case.
+- **Orchestrator + 4 specialist agents: 0.686 vs 0.657 for one agent; 0.762 with perfect routing**, so routing is the lever. MCP and A2A results matched direct calls on every case.
 
 <p>
 <img src="https://raw.githubusercontent.com/iamdivyasharma/support-agent-lab/main/results/rag/figures/multiagent.png" width="49%" alt="Multi-agent system vs a single agent">
 <img src="https://raw.githubusercontent.com/iamdivyasharma/support-agent-lab/main/results/rag/figures/search_loop_gain.png" width="49%" alt="Where the search loop's recall gain comes from">
 </p>
 
-## 3. Blockchain fraud detection (crypto AML) + a verified investigation agent · [crypto-aml-agent](https://github.com/iamdivyasharma/crypto-aml-agent)
+## 3. Blockchain fraud detection (crypto AML) + an agentic investigation agent · [crypto-aml-agent](https://github.com/iamdivyasharma/crypto-aml-agent)
 
 Anti-money-laundering on the Bitcoin transaction graph (Elliptic dataset): graph features (degree, PageRank, neighbour averages), XGBoost vs a graph neural network, a time-based split so the model is always tested on the future, SHAP reason codes, and drift diagnosis. Plus an **Ethereum on-chain module** that pulls ERC-20 transfers and approvals through JSON-RPC and turns them into wallet-behaviour features: fan-in/fan-out, pass-through funds, and the unlimited approvals that wallet drainers exploit. An LLM agent writes investigation reports with read-only tools; code checks every claim against the tool outputs, and that checker is also the training reward. Served with FastAPI in Docker.
 
@@ -109,7 +109,7 @@ Earlier experiments: [intent-qlora](https://github.com/iamdivyasharma/intent-qlo
 ## Tools I use
 
 - **LLM training:** PyTorch · Hugging Face (Transformers, PEFT) · LoRA / QLoRA · SFT · GRPO · DPO · vLLM · Triton · torch.compile
-- **Agents & retrieval:** MCP · A2A · LangChain / LangGraph · dense & hybrid retrieval · OpenAI API · Ollama
+- **Agentic AI & retrieval:** multi-agent orchestration · tool-using agents · MCP · A2A · LangChain / LangGraph · dense & hybrid retrieval · OpenAI API · Ollama
 - **Blockchain & fraud:** Bitcoin transaction graphs · Ethereum JSON-RPC (eth_getLogs, ERC-20 events) · graph features & graph neural networks · drift monitoring
 - **ML & analytics:** scikit-learn · XGBoost · SHAP · Isolation Forest · statsmodels · SQL (DuckDB)
 - **GPUs:** **NVIDIA A100** · L4 · T4 · RTX 3050 for local models
